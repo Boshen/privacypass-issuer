@@ -2,12 +2,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { PRIVATE_TOKEN_ISSUER_DIRECTORY } from '@cloudflare/privacypass-ts';
-import { Bindings } from './bindings';
+import type { Bindings } from './bindings';
 import { Context } from './context';
-import { ConsoleLogger, FlexibleLogger, Logger } from './context/logging';
+import type { Logger } from './context/logging';
+import { ConsoleLogger, FlexibleLogger, WshimLogger } from './context/logging';
 import { MetricsRegistry } from './context/metrics';
 import { MethodNotAllowedError, PageNotFoundError, handleError, HTTPError } from './errors';
-import { WshimLogger } from './context/logging';
 
 const HttpMethod = {
 	DELETE: 'DELETE',

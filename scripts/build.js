@@ -1,7 +1,6 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { build } from 'esbuild';
@@ -10,8 +9,6 @@ import Sentry from '@sentry/cli';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'package.json'), 'utf8'));
 
 export async function buildCmd(opts) {
 	let version = git.tag();
@@ -45,7 +42,7 @@ export async function buildCmd(opts) {
 
 	// Sentry release and sourcemap upload
 	if (process.env.SENTRY_API_TOKEN) {
-		let headers = {};
+		const headers = {};
 		if (process.env.SENTRY_ACCESS_CLIENT_ID) {
 			headers['Cf-Access-Client-ID'] = process.env.SENTRY_ACCESS_CLIENT_ID;
 		}

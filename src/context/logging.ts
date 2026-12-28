@@ -3,8 +3,8 @@
 
 import type { Context } from 'toucan-js/dist/types';
 import { RewriteFrames, Toucan } from 'toucan-js';
-import { Breadcrumb } from '@sentry/types';
-import { Bindings } from '../bindings';
+import type { Breadcrumb } from '@sentry/types';
+import type { Bindings } from '../bindings';
 import { WshimOptions } from '.';
 
 // End toucan-js types
@@ -143,18 +143,16 @@ export class SentryLogger implements Logger {
 	}
 }
 
-/* eslint-disable */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 // Lots of empty functions and unused args in this section, ignoring lint errors
 
 export class ConsoleLogger implements Logger {
 	captureException(err: Error): void {
-		// eslint-disable-next-line no-console
 		console.error(err.stack);
 	}
 	setTag(key: string, value: string): void {}
 	setSampleRate(sampleRate: number): void {}
 	addBreadcrumb(breadcrumb: Breadcrumb): void {}
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	info(category: string, message: string, data?: { [key: string]: any }): void {}
 }
 
@@ -165,7 +163,7 @@ export class VoidLogger implements Logger {
 	captureException(e: Error): void {}
 	info(category: string, message: string, data?: { [key: string]: any }): void {}
 }
-/* eslint-enable */
+/* eslint-enable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unused-vars */
 
 interface LogEntry {
 	message: string;

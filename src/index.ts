@@ -4,13 +4,9 @@
 // eslint-disable-next-line @typescript-eslint/triple-slash-reference
 /// <reference path="./global.d.ts" />
 
-import {
-	Bindings,
-	DEFAULT_MINIMUM_FRESHEST_KEYS,
-	UncheckedBindings,
-	checkMandatoryBindings,
-} from './bindings';
-import { Context } from './context';
+import type { Bindings, UncheckedBindings } from './bindings';
+import { DEFAULT_MINIMUM_FRESHEST_KEYS, checkMandatoryBindings } from './bindings';
+import type { Context } from './context';
 import { Router } from './router';
 import {
 	BadTokenKeyRequestedError,
@@ -23,7 +19,13 @@ import {
 	handleError,
 	HTTPError,
 } from './errors';
-import { IssuerConfigurationResponse, TokenType } from './types';
+import type {
+	BaseRpcOptions,
+	IssueOptions,
+	IssuerConfigurationResponse,
+	TokenDirectoryOptions,
+} from './types';
+import { TokenType } from './types';
 import { b64ToB64URL, b64Tou8, b64URLtoB64, u8ToB64 } from './utils/base64';
 import {
 	MediaType,
@@ -50,8 +52,6 @@ const {
 
 import { shouldClearKey } from './utils/keyRotation';
 import { WorkerEntrypoint } from 'cloudflare:workers';
-
-import { BaseRpcOptions, IssueOptions, TokenDirectoryOptions } from './types';
 
 export { KeyBackupWorkflow } from './key-backup';
 export {
@@ -211,7 +211,7 @@ export const handleBatchedTokenRequest = async (
 	const responseBytes = batchedTokenResponse.serialize();
 
 	// Set status code based on whether any token response is null.
-	const status = signedTokenCount != batchedTokenResponse.tokenResponses.length ? 206 : 200;
+	const status = signedTokenCount !== batchedTokenResponse.tokenResponses.length ? 206 : 200;
 
 	return {
 		serialized: responseBytes,

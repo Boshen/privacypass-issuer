@@ -1,9 +1,11 @@
 import JWT from '@tsndr/cloudflare-worker-jwt';
-import { Bindings, UncheckedBindings, checkMandatoryBindings } from './bindings';
+import type { Bindings, UncheckedBindings } from './bindings';
+import { checkMandatoryBindings } from './bindings';
 import { u8ToB64 } from './utils/base64';
-import { R2Bucket } from '@cloudflare/workers-types/2023-07-01';
-import { WshimLogger } from './context/logging';
-import { WorkflowEntrypoint, WorkflowEvent, WorkflowStep } from 'cloudflare:workers';
+import type { R2Bucket } from '@cloudflare/workers-types/2023-07-01';
+import type { WshimLogger } from './context/logging';
+import type { WorkflowEvent, WorkflowStep } from 'cloudflare:workers';
+import { WorkflowEntrypoint } from 'cloudflare:workers';
 import { Router } from './router';
 
 type ServiceAccountKey = {

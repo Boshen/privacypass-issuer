@@ -1,12 +1,12 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-import { Bindings } from '../bindings';
+import type { Bindings } from '../bindings';
 import { APICache, CachedR2Bucket, InMemoryCache, CascadingCache } from '../cache';
 import { asyncRetries, DEFAULT_RETRIES } from '../utils/promises';
-import { Logger, WshimLogger } from './logging';
-import { MetricsRegistry } from './metrics';
-import { ServiceInfo } from '../types';
+import type { Logger, WshimLogger } from './logging';
+import type { MetricsRegistry } from './metrics';
+import type { ServiceInfo } from '../types';
 
 export class WshimOptions {
 	public static init(

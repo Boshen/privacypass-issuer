@@ -1,18 +1,18 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-import {
+import type {
 	CounterType,
 	HistogramType,
 	Labels,
 	RegistryType,
-	Registry,
 	GaugeType,
 	CollectorType,
 } from 'promjs-plus';
-import { Bindings } from '../bindings';
+import { Registry } from 'promjs-plus';
+import type { Bindings } from '../bindings';
 import { WshimOptions } from '.';
-import { Logger } from './logging';
+import type { Logger } from './logging';
 
 export const KeyError = {
 	NOT_FOUND: 'not-found',
