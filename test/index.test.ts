@@ -1,8 +1,8 @@
 // Copyright (c) 2023 Cloudflare, Inc.
 // SPDX-License-Identifier: Apache-2.0
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { env, ProvidedEnv, createExecutionContext } from 'cloudflare:test';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vite-plus/test';
+import { env, ProvidedEnv, createExecutionContext, reset } from 'cloudflare:test';
 import { Context } from '../src/context';
 import {
 	handleTokenRequest,
@@ -31,6 +31,11 @@ import { shouldClearKey } from '../src/utils/keyRotation';
 const { TokenRequest, BLIND_RSA } = publicVerif;
 
 const sampleURL = 'http://localhost';
+
+// Storage is no longer isolated per test, so clear it after each one.
+afterEach(async () => {
+	await reset();
+});
 
 function setupTestContext() {
 	return getContext({

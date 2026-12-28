@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { WshimLogger } from '../src/context/logging';
-import { vi } from 'vitest';
+import { vi } from 'vite-plus/test';
 
 globalThis.RELEASE = 'test';
 

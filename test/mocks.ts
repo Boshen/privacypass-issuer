@@ -6,7 +6,7 @@ import { Context, WaitUntilFunc } from '../src/context';
 import { ConsoleLogger, Logger, WshimLogger } from '../src/context/logging';
 import { MetricsRegistry } from '../src/context/metrics';
 import { env, ProvidedEnv, createExecutionContext } from 'cloudflare:test';
-import { vi } from 'vitest';
+import { vi } from 'vite-plus/test';
 
 export class MockCache implements Cache {
 	public cache: Record<string, Response> = {};

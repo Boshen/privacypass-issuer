@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { SELF } from 'cloudflare:test';
-import { it, describe, beforeAll, expect } from 'vitest';
+import { it, describe, beforeAll, expect } from 'vite-plus/test';
 
 import { requestBatchedTokens, requestSingleToken } from './e2e/e2eUtils';
 

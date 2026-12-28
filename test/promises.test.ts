@@ -3,9 +3,9 @@
 
 import { asyncRetries, DEFAULT_RETRIES } from '../src/utils/promises';
 import { env, createExecutionContext } from 'cloudflare:test';
-import { vi } from 'vitest';
+import { vi } from 'vite-plus/test';
 import { getContext } from './mocks';
-import { describe, beforeEach, it, expect } from 'vitest';
+import { describe, beforeEach, it, expect } from 'vite-plus/test';
 
 const sampleURL = 'http://localhost';
 

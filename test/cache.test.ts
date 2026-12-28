@@ -5,12 +5,17 @@ import { PRIVATE_TOKEN_ISSUER_DIRECTORY } from '@cloudflare/privacypass-ts';
 import { getDirectoryCache, shouldRevalidate, STALE_WHILE_REVALIDATE_IN_MS } from '../src/cache';
 import { MockCache } from './mocks';
 
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { env, createExecutionContext } from 'cloudflare:test';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vite-plus/test';
+import { env, createExecutionContext, reset } from 'cloudflare:test';
 import worker from '../src/index';
 
 const sampleURL = 'http://localhost';
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
+
+// Storage is no longer isolated per test, so clear it after each one.
+afterEach(async () => {
+	await reset();
+});
 
 describe('cache revalidation', () => {
 	const rotateURL = `${sampleURL}/admin/rotate`;
