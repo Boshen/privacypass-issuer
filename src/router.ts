@@ -114,8 +114,8 @@ export class Router {
 			logger = new FlexibleLogger(
 				env.ENVIRONMENT,
 				env.SENTRY_DSN !== null &&
-				env.SENTRY_ACCESS_CLIENT_ID !== null &&
-				env.SENTRY_ACCESS_CLIENT_SECRET !== null
+					env.SENTRY_ACCESS_CLIENT_ID !== null &&
+					env.SENTRY_ACCESS_CLIENT_SECRET !== null
 					? {
 							context: ectx,
 							request: request,

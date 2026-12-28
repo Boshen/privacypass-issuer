@@ -59,7 +59,7 @@ export interface Bindings {
 	KEY_BACKUP_WF: Workflow | null;
 }
 export type NonNullableFields<T> = {
-	[P in keyof T]: T[P] extends infer U | null ? U : T[P];
+	[P in keyof T]: T[P] extends (infer U) | null ? U : T[P];
 };
 export type UncheckedBindings = Partial<NonNullableFields<Bindings>>;
 export type CacheElement<T> = {

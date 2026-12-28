@@ -44,7 +44,7 @@ export interface Bindings {
 export const DEFAULT_MINIMUM_FRESHEST_KEYS = '2';
 
 type NonNullableFields<T> = {
-	[P in keyof T]: T[P] extends infer U | null ? U : T[P];
+	[P in keyof T]: T[P] extends (infer U) | null ? U : T[P];
 };
 
 export type UncheckedBindings = Partial<NonNullableFields<Bindings>>;
