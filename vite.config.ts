@@ -61,7 +61,11 @@ export default defineConfig({
 			// Carried over from the previous ESLint config; the preset does not set these.
 			'eslint/no-array-constructor': 'error',
 			'eslint/no-loss-of-precision': 'error',
-			'eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_', caughtErrors: 'none' }],
+			// Oxlint ignores variables with a `_` prefix by default. `^$` matches no name.
+			'eslint/no-unused-vars': [
+				'error',
+				{ argsIgnorePattern: '^_', varsIgnorePattern: '^$', caughtErrors: 'none' },
+			],
 			'eslint/prefer-rest-params': 'error',
 			'eslint/prefer-spread': 'error',
 			'typescript/ban-ts-comment': 'error',
@@ -69,6 +73,11 @@ export default defineConfig({
 			'typescript/no-extra-non-null-assertion': 'error',
 			'typescript/no-misused-new': 'error',
 			'typescript/no-namespace': 'error',
+			// `ban-types` also reported `{}` inside intersections such as `T & {}`.
+			'typescript/no-restricted-types': [
+				'error',
+				{ types: { '{}': 'Use `object`, `unknown` or `Record<string, never>`.' } },
+			],
 			'typescript/no-non-null-asserted-optional-chain': 'error',
 			'typescript/no-this-alias': 'error',
 			'typescript/no-unnecessary-type-constraint': 'error',
