@@ -28,7 +28,6 @@
 		"commander": "12.1.0",
 		"dotenv": "16.4.0",
 		"dts-bundle-generator": "9.5.1",
-		"esbuild": "0.28.1",
 		"git-rev-sync": "3.0.2",
 		"sade": "1.8.1",
 		"vite": "catalog:",

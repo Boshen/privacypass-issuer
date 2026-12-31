@@ -3,7 +3,7 @@
 
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { build } from 'esbuild';
+import { build } from 'vite-plus/pack';
 import git from 'git-rev-sync';
 import Sentry from '@sentry/cli';
 
@@ -19,18 +19,22 @@ export async function buildCmd(opts) {
 	console.log(`Building ${release}`);
 
 	await build({
-		bundle: true,
-		sourcemap: true,
+		config: false,
+		entry: { worker: path.join(__dirname, '..', 'src', 'index.ts') },
+		outDir: path.join(__dirname, '..', 'dist'),
+		clean: false,
 		format: 'esm',
+		platform: 'browser',
+		fixedExtension: true,
 		target: 'esnext',
-		packages: 'external',
-		external: ['__STATIC_CONTENT_MANIFEST', 'cloudflare:workers'],
-		legalComments: 'external',
-		conditions: ['worker', 'browser'],
-		entryPoints: [path.join(__dirname, '..', 'src', 'index.ts')],
-		outfile: path.join(__dirname, '..', 'dist', 'worker.mjs'),
-		outExtension: { '.js': '.mjs' },
-		minify: false,
+		sourcemap: true,
+		dts: false,
+		// Only `src` is bundled.
+		deps: {
+			skipNodeModulesBundle: true,
+			neverBundle: ['__STATIC_CONTENT_MANIFEST', 'cloudflare:workers'],
+		},
+		inputOptions: { resolve: { conditionNames: ['worker', 'browser', 'import', 'default'] } },
 		// handy variables for Sentry reporting
 		define: {
 			RELEASE: JSON.stringify(release),
