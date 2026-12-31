@@ -8,7 +8,7 @@
 	"private": true,
 	"packageManager": "pnpm@10.19.0",
 	"scripts": {
-		"build": "tsc && node scripts/cli.js build && dts-bundle-generator --project tsconfig.types.json --inline-declare-global -o dist/types/index.d.ts src/index.ts",
+		"build": "vp run build:worker",
 		"deploy:production": "wrangler deploy --no-bundle --env production",
 		"dev": "wrangler dev --env production --test-scheduled",
 		"check": "vp check",
@@ -16,7 +16,7 @@
 		"format": "vp fmt",
 		"lint": "vp check",
 		"test:e2e": "tsc -b ./test/e2e && node --experimental-vm-modules --no-warnings dist/index.js",
-		"test": "pnpm build && vp test run"
+		"test": "vp run test:worker"
 	},
 	"devDependencies": {
 		"@cloudflare/blindrsa-ts": "0.4.3",

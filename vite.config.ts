@@ -3,6 +3,23 @@ import { cloudflareTest } from '@cloudflare/vitest-plugin';
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+	// The npm scripts call these tasks.
+	run: {
+		tasks: {
+			// Bundling does not report type errors.
+			'check:types': 'vp check --no-fmt --no-lint',
+			'build:types':
+				'dts-bundle-generator --project tsconfig.types.json --inline-declare-global -o dist/types/index.d.ts src/index.ts',
+			// Not cached: it reads the Git state and can create a Sentry release.
+			'build:worker': {
+				command: 'node scripts/cli.js build',
+				dependsOn: ['check:types', 'build:types'],
+				cache: false,
+			},
+			// The tests also load `dist/worker.mjs`.
+			'test:worker': { command: 'vp test run', dependsOn: ['build:worker'], cache: false },
+		},
+	},
 	plugins: [
 		cloudflareTest({
 			wrangler: { configPath: './wrangler.toml' },
