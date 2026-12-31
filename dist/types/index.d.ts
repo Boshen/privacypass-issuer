@@ -8,7 +8,7 @@ import { CounterType, HistogramType, RegistryType } from 'promjs-plus';
 // Copyright (c) 2023 Cloudflare, Inc.
 // SPDX-License-Identifier: Apache-2.0
 declare global {
-	// RELEASE is statically replaced at compile time by esbuild.
+	// RELEASE is statically replaced at compile time by `vp pack`.
 	// See scripts/build.js for more information.
 	const RELEASE: string;
 	// blindrsa requires these interface to be in scope
