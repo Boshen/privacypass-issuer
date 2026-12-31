@@ -11,8 +11,10 @@
 		"build": "tsc && node scripts/cli.js build && dts-bundle-generator --project tsconfig.types.json --inline-declare-global -o dist/types/index.d.ts src/index.ts",
 		"deploy:production": "wrangler deploy --no-bundle --env production",
 		"dev": "wrangler dev --env production --test-scheduled",
+		"check": "vp check",
+		"check:fix": "vp check --fix",
 		"format": "vp fmt",
-		"lint": "vp lint && vp fmt --check",
+		"lint": "vp check",
 		"test:e2e": "tsc -b ./test/e2e && node --experimental-vm-modules --no-warnings dist/index.js",
 		"test": "pnpm build && vp test run"
 	},

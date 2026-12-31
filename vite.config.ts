@@ -55,9 +55,12 @@ export default defineConfig({
 	lint: {
 		extends: [cloudflare],
 		env: cloudflare.env,
+		jsPlugins: [{ name: 'vite-plus', specifier: 'vite-plus/oxlint-plugin' }],
 		// The tests were not linted before and do not pass a type check yet.
 		ignorePatterns: [...cloudflare.ignorePatterns, 'dist/**', 'test/**'],
 		rules: {
+			'vite-plus/prefer-vite-plus-imports': 'error',
+
 			// Carried over from the previous ESLint config; the preset does not set these.
 			'eslint/no-array-constructor': 'error',
 			'eslint/no-loss-of-precision': 'error',
