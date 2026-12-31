@@ -8,7 +8,7 @@
 	"private": true,
 	"packageManager": "pnpm@10.19.0",
 	"scripts": {
-		"build": "vp run build:worker",
+		"build": "vp run build:types",
 		"deploy:production": "wrangler deploy --no-bundle --env production",
 		"dev": "wrangler dev --env production --test-scheduled",
 		"check": "vp check",

@@ -34,7 +34,7 @@ jobs:
         run: vp check
 
       - name: Check build
-        run: vp run build:worker
+        run: vp run build:types
 
       - name: Run tests
         run: vp run test:worker

@@ -8,16 +8,20 @@ export default defineConfig({
 		tasks: {
 			// Bundling does not report type errors.
 			'check:types': 'vp check --no-fmt --no-lint',
-			'build:types':
-				'dts-bundle-generator --project tsconfig.types.json --inline-declare-global -o dist/types/index.d.ts src/index.ts',
 			// Not cached: it reads the Git state and can create a Sentry release.
 			'build:worker': {
 				command: 'node scripts/cli.js build',
-				dependsOn: ['check:types', 'build:types'],
+				dependsOn: ['check:types'],
 				cache: false,
 			},
+			// Runs last: it writes a tracked file, and a changed file adds `.next` to the release name.
+			'build:types': {
+				command:
+					'dts-bundle-generator --project tsconfig.types.json --inline-declare-global -o dist/types/index.d.ts src/index.ts',
+				dependsOn: ['build:worker'],
+			},
 			// The tests also load `dist/worker.mjs`.
-			'test:worker': { command: 'vp test run', dependsOn: ['build:worker'], cache: false },
+			'test:worker': { command: 'vp test run', dependsOn: ['build:types'], cache: false },
 		},
 	},
 	plugins: [
