@@ -50,6 +50,9 @@ export default defineConfig({
 		}),
 	],
 	test: {
+		// The Workers test plugin loses the source maps of files from Vitest's module cache, so failures
+		// would point at the wrong line.
+		fsModuleCache: false,
 		include: ['test/**/*.test.ts'],
 		setupFiles: ['./test/vitest.setup.ts'],
 		// The sjcl build in blindrsa-ts is an ES module that also assigns `module.exports` if it exists.
